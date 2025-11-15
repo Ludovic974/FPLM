@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	const nextPageBtn = document.querySelector("#nextPageBtn")
 
 	const flower_and_intro_tl = gsap.timeline({defaults: {duration: 1, ease: "power2.out"}})
-	const program_tl = gsap.timeline({defaults: {duration: 1, ease: "power2.out"}})
+	const program_tl = gsap.timeline({defaults: {duration: 1, ease: "linear"}})
 
 	function launch_intro_timeline(){
 		flower_and_intro_tl
@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			})
 	}
 
-	// launch_intro_timeline()
+	launch_intro_timeline()
 
 	function launch_program_timeline(){
 		const program_title = document.querySelector(".program-title")
@@ -94,51 +94,58 @@ document.addEventListener("DOMContentLoaded", () => {
 		const program_timeline_item_svg = document.querySelectorAll(".program-timeline__item-icon-and-hour svg")
 		const program_timeline_item_hour = document.querySelectorAll(".program-timeline__item-hour")
 		const program_timeline_item_content = document.querySelectorAll(".program-timeline__item-content")
+		const program_phone = document.querySelectorAll(".program-phone")
 		
 		program_tl
-			// .fromTo(program_title, {
-			// 	autoAlpha: 0,
-			// 	yPercent: "-100",
-			// }, {
-			// 	autoAlpha: 1,
-			// 	yPercent: 0,
-			// 	delay: 1
-			// })
+			.fromTo(program_title, {
+				autoAlpha: 0,
+				yPercent: "-100",
+			}, {
+				autoAlpha: 1,
+				yPercent: 0,
+				delay: 1
+			})
 			.to(program_timeline_line.querySelectorAll("circle"), {autoAlpha: 0, duration: 0})
 			.to(program_timeline_line, {autoAlpha: 1, duration: 0})
 			.to("#path-draw", { duration: 8, drawSVG: 0 })
-			.to(program_timeline_line.querySelectorAll("circle"), {autoAlpha: 1, stagger: 2})
+			.to(program_timeline_line.querySelectorAll("circle"), {autoAlpha: 1, stagger: 2}, "<+0.5")
 			.fromTo(program_timeline_item_svg, {
 				xPercent: "-100",
 				autoAlpha: 0,
 			}, {
 				xPercent: 0,
 				autoAlpha: 1,
-				stagger: 0.5
-			})
+				stagger: 1.5
+			}, "<")
 			.fromTo(program_timeline_item_hour, {
 				xPercent: 100,
 				autoAlpha: 0
 			},{
 				xPercent: 0,
 				autoAlpha: 1,
-				stagger: 0.5
-			})
+				stagger: 1.5
+			}, "<+0.2")
 			.fromTo(program_timeline_item_content, {
 				yPercent: 100,
 				autoAlpha: 0,
 			}, {
 				yPercent: 0,
 				autoAlpha: 1,
+				stagger: 1.5
+			}, "<+0.4")
+			.to(program_phone, {
+				autoAlpha: 1,
+				y: 0,
+				scale: 1,
+				duration: 2,
 				stagger: 0.5
 			})
-			
-			// .to(middleRightFlower, {
-			// 	rotation: "-=30_cw",
-			// })
-			// .to(bottomLeftFlower, {
-			// 	rotation: "90_cw",
-			// })
+			.to(middleRightFlower, {
+				rotation: "-=30_cw",
+			}, "<-0.5")
+			.to(bottomLeftFlower, {
+				rotation: "90_cw",
+			}, "<-0.5")
 	}
 
 	nextPageBtn.addEventListener('click', () => {
