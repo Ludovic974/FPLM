@@ -534,6 +534,10 @@ p.intro-color-text {
         transform: translate(-95px, 110px);
     }
     
+    section#program {
+        transform: translateY(-50px);
+    }
+	
     .program-timeline__item{
         gap: 0;
     }
