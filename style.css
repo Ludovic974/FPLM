@@ -406,7 +406,7 @@ section#program {
 .program-phones {
     position: absolute;
     bottom: 10px;
-    left: 10px;
+    right: 10px;
 }
 
 .program-phone {
@@ -565,6 +565,10 @@ p.intro-color-text {
     .program-timeline__item:nth-child(5) {
         transform: translateY(175px);
     }
+	
+	.program-phones {
+	    left: 10px;
+	}
 /* 
     .program-timeline__item{
         gap: 0;
