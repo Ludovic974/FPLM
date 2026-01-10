@@ -202,6 +202,7 @@ section#program {
     width: 100%;
     height: 100%;
     overflow: visible;
+    overflow: hidden;
     z-index: 9999;
 }
 
@@ -499,6 +500,16 @@ p.intro-color-text {
 }
 
 @media screen and (max-width: 815px) {
+    /* body{
+        overflow: hidden;
+        max-width: 100vw;
+        height: 100vh;
+    }
+
+    footer{
+        max-width: 100%;
+    } */
+
     .program-timeline__item{
         gap: 0;
     }
@@ -531,8 +542,28 @@ p.intro-color-text {
         transform: translateY(175px);
     }
 
+    #topLeftFlower {    
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-width: 400px;
+    }
+
     #middleRightFlower {
-        transform: translate(70px, -70%);
+        left: 80%;
+        right: unset;
+        transform: translate(0px, -70%);
+    }
+
+    #bottomLeftFlower {
+        left: 10%;
+        bottom: -2%;
+    }
+
+    .corner-flower,
+    .top-left-pink-backgrounds, .middle-right-pink-backgrounds, .bottom-left-pink-backgrounds,
+    .previous-page, .next-page {
+        position: absolute;
     }
 
     .middle-right-pink-backgrounds .pink-background {
