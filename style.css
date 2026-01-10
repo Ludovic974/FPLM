@@ -567,7 +567,8 @@ p.intro-color-text {
     }
 	
 	.program-phones {
-	    left: 10px;
+	    left: 0px;
+		right: unset;
 	}
 /* 
     .program-timeline__item{
