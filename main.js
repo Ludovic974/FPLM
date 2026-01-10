@@ -1,6 +1,8 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+	const is_mobile = window.innerWidth < 815
+
 	gsap.registerPlugin(DrawSVGPlugin)
 
 	const intro_section = document.querySelector("#intro")
@@ -27,17 +29,17 @@ document.addEventListener("DOMContentLoaded", () => {
 	function launch_intro_timeline(){
 		flower_and_intro_tl
 			.from(topLeftFlower, {
-				xPercent: -150,
+				xPercent: is_mobile ? 0 : -150,
 				opacity: 0,
 				rotation: "145_ccw",
 			})
 			.from(middleRightFlower, {
-				xPercent: -150,
+				xPercent: is_mobile ? -350 : -150,
 				opacity: 0,
 				rotation: "145_ccw",
 			})
 			.from(bottomLeftFlower, {
-				xPercent: -150,
+				xPercent: is_mobile ? 0 : -150,
 				opacity: 0,
 				rotation: "145_cw",
 			})
@@ -197,28 +199,28 @@ document.addEventListener("DOMContentLoaded", () => {
 	}
 
 	// initialise les pétales
-	// const petals = []
-	// for (let i = 0; i < count; i++) {
-	// 	const el = createPetalEl()
+	const petals = []
+	for (let i = 0; i < count; i++) {
+		const el = createPetalEl()
 
-	// 	// random taille, opacité initiale, rotation de départ
-	// 	const scale = rand(0.6, 1.05)
-	// 	el.style.width = `${Math.round(40 * scale)}px`
-	// 	el.style.height = `${Math.round(40 * scale)}px`
-	// 	el.style.opacity = rand(0.6, 1)
-	// 	// position initiale X aléatoire (hors écran légèrement possible)
-	// 	el._startX = rand(-50, window.innerWidth + 50)
-	// 	// applique position initiale (transform)
-	// 	gsap.set(el, {
-	// 		x: el._startX,
-	// 		y: rand(-200, -50),
-	// 		rotation: rand(-30, 30),
-	// 		scale: scale,
-	// 	})
+		// random taille, opacité initiale, rotation de départ
+		const scale = rand(0.6, 1.05)
+		el.style.width = `${Math.round(40 * scale)}px`
+		el.style.height = `${Math.round(40 * scale)}px`
+		el.style.opacity = rand(0.6, 1)
+		// position initiale X aléatoire (hors écran légèrement possible)
+		el._startX = rand(-50, window.innerWidth + 50)
+		// applique position initiale (transform)
+		gsap.set(el, {
+			x: el._startX,
+			y: rand(-200, -50),
+			rotation: rand(-30, 30),
+			scale: scale,
+		})
 
-	// 	wrapper.appendChild(el)
-	// 	petals.push(el)
-	// }
+		wrapper.appendChild(el)
+		petals.push(el)
+	}
 
 	// fonction qui (re)lance l'animation pour un élément
 	function animatePetal(el) {
@@ -257,17 +259,17 @@ document.addEventListener("DOMContentLoaded", () => {
 		})
 	}
 
-	// petals.forEach((p) => animatePetal(p))
+	petals.forEach((p) => animatePetal(p))
 
-	// window.addEventListener("resize", () => {
-	// 	petals.forEach((p) => {
-	// 		// garde la position si visible, sinon recalcule légèrement
-	// 		const x = gsap.getProperty(p, "x")
-	// 		if (x > window.innerWidth + 200 || x < -200) {
-	// 			const nx = rand(-50, window.innerWidth + 50)
-	// 			gsap.set(p, { x: nx })
-	// 		}
-	// 	})
-	// })
+	window.addEventListener("resize", () => {
+		petals.forEach((p) => {
+			// garde la position si visible, sinon recalcule légèrement
+			const x = gsap.getProperty(p, "x")
+			if (x > window.innerWidth + 200 || x < -200) {
+				const nx = rand(-50, window.innerWidth + 50)
+				gsap.set(p, { x: nx })
+			}
+		})
+	})
 
 })
