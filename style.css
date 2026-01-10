@@ -140,8 +140,8 @@
 }
 
 body {
-    height: 100vh;
-    width: 100vw;
+    height: 100%;
+    width: 100%;
     overflow: hidden;
     background-color: var(--background-color);
 }
@@ -162,7 +162,7 @@ main {
     position: relative;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
-    width: 100vw;
+    width: 100%;
 }
 
 .text-center {
@@ -500,16 +500,68 @@ p.intro-color-text {
 }
 
 @media screen and (max-width: 815px) {
-    /* body{
-        overflow: hidden;
-        max-width: 100vw;
+    main{
         height: 100vh;
+        width: 100%;
+        overflow: hidden;
+    }
+    footer{
+        /* display: none !important; */
+        position: absolute;
+        inset: 0;
     }
 
-    footer{
-        max-width: 100%;
-    } */
+    #topLeftFlower {
+        max-width: 400px;
+    }
+    #bottomLeftFlower {
+        bottom: -25px;
+    }
+    
+    .middle-right-pink-backgrounds .pink-background {
+        transform: translate(var(--x), -50px);
+    }
 
+    .top-left-pink-backgrounds .pink-background:nth-child(1) {
+        transform: translate(215px, -110px);
+    }
+
+    .top-left-pink-backgrounds .pink-background:nth-child(2) {
+        transform: translate(0, -50px);
+    }
+
+    .top-left-pink-backgrounds .pink-background:nth-child(3) {
+        transform: translate(-95px, 110px);
+    }
+    
+    .program-timeline__item{
+        gap: 0;
+    }
+    
+    .program-timeline__item-icon-and-hour {
+        justify-content: center;
+    }
+
+    .program-timeline__item-icon-and-hour svg{
+        width: 50px;
+    }
+
+    .program-timeline__item:nth-child(2) {
+        transform: translateY(30px);
+    }
+
+    .program-timeline__item:nth-child(3) {
+        transform: translateY(125px);
+    }
+
+    .program-timeline__item:nth-child(4) {
+        transform: translateY(155px);
+    }
+
+    .program-timeline__item:nth-child(5) {
+        transform: translateY(175px);
+    }
+/* 
     .program-timeline__item{
         gap: 0;
     }
@@ -521,10 +573,6 @@ p.intro-color-text {
     .program-timeline__item-icon-and-hour svg{
         width: 50px;
     }
-    
-    /* .program-timeline__item:nth-child(even) .program-timeline__item-main {
-        grid-column: 2;
-    } */
 
     .program-timeline__item:nth-child(2) {
         transform: translateY(30px);
@@ -576,7 +624,7 @@ p.intro-color-text {
 
     .top-left-pink-backgrounds .pink-background:nth-child(3) {
         transform: translate(-95px, 110px);
-    }
+    } */
 }
 
 
