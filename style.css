@@ -137,6 +137,9 @@
     --clr-green: rgb(64, 92, 53);
     --clr-pink: hsl(333.85, 67.24%, 77.25%);
     --clr-pink-light: hsl(2.07, 49.15%, 88.43%);
+	--clr-green: hsl(160deg 39.34% 23.92%);
+    --clr-pink: hsl(337.97deg 62.75% 60%);
+    --clr-pink-light: hsl(333.85deg 67.24% 77.25%);
 }
 
 body {
